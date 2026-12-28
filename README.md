@@ -1,12 +1,12 @@
 # Kasir & Pembukuan Offline
 
-Aplikasi kasir dan pembukuan offline untuk UMKM, dibangun dengan Flutter dan SQLite. App ini memungkinkan pencatatan transaksi penjualan (kasir), pemasukan/pengeluaran manual, manajemen produk, laporan keuangan, dan backup/restore data — semua berjalan offline tanpa koneksi internet.
+Aplikasi kasir dan pembukuan offline untuk UMKM, dibangun dengan Flutter dan SQLite. App ini memungkinkan pencatatan transaksi penjualan (kasir), pemasukan/pengeluaran manual, manajemen produk, dan backup/restore data — semua berjalan offline tanpa koneksi internet.
 
 ## ✨ Fitur
 
 ### ✅ Sudah Diimplementasi
 - **Kasir (Point of Sale)**
-  - Scan/pilih produk dengan cepat
+  - Pilih produk dengan cepat
   - Diskon per item (persen atau nominal)
   - Checkout dengan perhitungan otomatis
   - Riwayat transaksi kasir
@@ -18,36 +18,27 @@ Aplikasi kasir dan pembukuan offline untuk UMKM, dibangun dengan Flutter dan SQL
   - Edit/hapus transaksi (kasir hanya bisa edit tanggal & catatan)
 
 - **Manajemen Produk**
-  - CRUD produk (nama, harga, stok)
+  - CRUD produk (nama, harga)
   - Kategori produk
   - Validasi input
-
-- **Laporan Keuangan**
-  - Ringkasan bulan ini (pemasukan, pengeluaran, net profit)
-  - Grafik tren 7 hari terakhir
-  - Filter laporan per bulan
 
 - **Backup & Export**
   - Export CSV transaksi & produk
   - Backup database full (JSON)
-  - Import/restore dengan validasi format
+  - Import/restore dengan validasi format dan struktur tabel
   - Pilih lokasi save (Downloads, SD Card, dll)
 
 ### 🔜 Roadmap
+- [ ] Laporan Keuangan & Grafik
 - [ ] Multi-user & permissions
 - [ ] Print struk
-- [ ] Stok otomatis berkurang saat transaksi
-- [ ] Laporan laba rugi per periode
-- [ ] Dashboard analytics
+- [ ] Stok otomatis & scan barcode
 
 ## 🛠 Tech Stack
 
-- **Framework:** Flutter 3.5.0
-- **Database:** SQLite (sqflite 2.3.3)
-- **State Management:** Provider 6.1.2
-- **Chart:** fl_chart 0.69.0
-- **File Operations:** file_picker 13.6.3, path_provider 2.1.3
-- **Testing:** flutter_test (13/13 tests passing)
+- **Database:** SQLite (sqflite)
+- **State Management:** Provider
+- **File Operations:** file_picker, path_provider
 
 ## 📦 Instalasi & Development
 

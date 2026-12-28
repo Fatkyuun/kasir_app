@@ -117,6 +117,20 @@ class BackupRepository {
       if (!data.containsKey('tables')) return false;
 
       final tables = data['tables'] as Map<String, dynamic>;
+      
+      // Requirement 1: Validate all 4 tables exist and are Lists before deleting any data
+      const requiredTables = [
+        DbConstants.tableCategories,
+        DbConstants.tableProducts,
+        DbConstants.tableTransactions,
+        DbConstants.tableTransactionItems,
+      ];
+
+      for (final tableName in requiredTables) {
+        if (!tables.containsKey(tableName)) return false;
+        if (tables[tableName] is! List) return false;
+      }
+
       final db = await _dbHelper.database;
 
       await db.transaction((txn) async {
@@ -127,31 +141,23 @@ class BackupRepository {
         await txn.delete(DbConstants.tableCategories);
 
         // Insert categories
-        if (tables.containsKey(DbConstants.tableCategories)) {
-          for (final row in (tables[DbConstants.tableCategories] as List)) {
-            await txn.insert(DbConstants.tableCategories, Map<String, dynamic>.from(row));
-          }
+        for (final row in (tables[DbConstants.tableCategories] as List)) {
+          await txn.insert(DbConstants.tableCategories, Map<String, dynamic>.from(row));
         }
 
         // Insert products
-        if (tables.containsKey(DbConstants.tableProducts)) {
-          for (final row in (tables[DbConstants.tableProducts] as List)) {
-            await txn.insert(DbConstants.tableProducts, Map<String, dynamic>.from(row));
-          }
+        for (final row in (tables[DbConstants.tableProducts] as List)) {
+          await txn.insert(DbConstants.tableProducts, Map<String, dynamic>.from(row));
         }
 
         // Insert transactions
-        if (tables.containsKey(DbConstants.tableTransactions)) {
-          for (final row in (tables[DbConstants.tableTransactions] as List)) {
-            await txn.insert(DbConstants.tableTransactions, Map<String, dynamic>.from(row));
-          }
+        for (final row in (tables[DbConstants.tableTransactions] as List)) {
+          await txn.insert(DbConstants.tableTransactions, Map<String, dynamic>.from(row));
         }
 
         // Insert transaction items
-        if (tables.containsKey(DbConstants.tableTransactionItems)) {
-          for (final row in (tables[DbConstants.tableTransactionItems] as List)) {
-            await txn.insert(DbConstants.tableTransactionItems, Map<String, dynamic>.from(row));
-          }
+        for (final row in (tables[DbConstants.tableTransactionItems] as List)) {
+          await txn.insert(DbConstants.tableTransactionItems, Map<String, dynamic>.from(row));
         }
       });
 
