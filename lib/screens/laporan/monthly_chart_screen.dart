@@ -1,8 +1,8 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:fl_chart/fl_chart.dart';
+import '../../core/utils/formatters.dart';
 import '../../providers/report_provider.dart';
 
 class MonthlyChartScreen extends StatefulWidget {
@@ -17,13 +17,7 @@ class _MonthlyChartScreenState extends State<MonthlyChartScreen> {
   bool _showExpense = true;
 
   String _formatAxisAmount(double value) {
-    final amount = value.toInt();
-    if (amount >= 1000000) {
-      return '${(amount / 1000000).toStringAsFixed(1)}M';
-    } else if (amount >= 1000) {
-      return '${(amount / 1000).toStringAsFixed(1)}K';
-    }
-    return 'Rp${NumberFormat().format(amount)}';
+    return Formatters.formatRupiah(value.toInt());
   }
 
   @override

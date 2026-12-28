@@ -23,7 +23,7 @@ class ReportProvider extends ChangeNotifier {
 
   double getMonthlyAvgDailyIncome() {
     final days = monthlyDailyBreakdown.values
-        .where((value) => (value['income'] ?? 0) > 0 || (value['expense'] ?? 0) > 0)
+        .where((value) => (value['income'] ?? 0) > 0)
         .length;
     if (days == 0) return 0;
     return (monthlyTotals['income'] ?? 0) / days;

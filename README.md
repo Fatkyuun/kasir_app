@@ -28,8 +28,12 @@ Aplikasi kasir dan pembukuan offline untuk UMKM, dibangun dengan Flutter dan SQL
   - Import/restore dengan validasi format dan struktur tabel
   - Pilih lokasi save (Downloads, SD Card, dll)
 
+- **Laporan & Grafik**
+  - Laporan harian: ringkasan, kategori breakdown
+  - Laporan bulanan: statistik, top categories, kategori breakdown
+  - Grafik batang bulanan dengan toggle pemasukan/pengeluaran
+
 ### 🔜 Roadmap
-- [ ] Laporan Keuangan & Grafik
 - [ ] Multi-user & permissions
 - [ ] Print struk
 - [ ] Stok otomatis & scan barcode

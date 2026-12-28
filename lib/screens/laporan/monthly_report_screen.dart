@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../core/utils/formatters.dart';
 import '../../providers/report_provider.dart';
 
 class MonthlyReportScreen extends StatefulWidget {
@@ -110,7 +111,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
             Expanded(
               child: _summaryCard(
                 'Pemasukan',
-                'Rp${NumberFormat().format(pemasukan)}',
+                Formatters.formatRupiah(pemasukan),
                 Colors.teal,
               ),
             ),
@@ -118,7 +119,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
             Expanded(
               child: _summaryCard(
                 'Pengeluaran',
-                'Rp${NumberFormat().format(pengeluaran)}',
+                Formatters.formatRupiah(pengeluaran),
                 Colors.red,
               ),
             ),
@@ -127,7 +128,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
         const SizedBox(height: 12),
         _summaryCard(
           selisih >= 0 ? 'Laba' : 'Rugi',
-          'Rp${NumberFormat().format(selisih.abs())}',
+          Formatters.formatRupiah(selisih.abs()),
           selisih >= 0 ? Colors.green : Colors.orange,
         ),
       ],
@@ -167,20 +168,20 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
           children: [
             _statItem(
               'Rata-rata pemasukan per hari',
-              'Rp${NumberFormat().format(avgIncome.truncate())}',
+              Formatters.formatRupiah(avgIncome.truncate()),
             ),
             const Divider(),
             _statItem(
               'Kategori pemasukan teratas',
               topIncome != null
-                  ? '${topIncome.key}\nRp${NumberFormat().format(topIncome.value)}'
+                  ? '${topIncome.key}\n${Formatters.formatRupiah(topIncome.value)}'
                   : 'Tidak ada',
             ),
             const Divider(),
             _statItem(
               'Kategori pengeluaran teratas',
               topExpense != null
-                  ? '${topExpense.key}\nRp${NumberFormat().format(topExpense.value)}'
+                  ? '${topExpense.key}\n${Formatters.formatRupiah(topExpense.value)}'
                   : 'Tidak ada',
             ),
           ],
@@ -255,7 +256,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(e.key),
-                            Text('Rp${NumberFormat().format(e.value)}',
+                            Text('${Formatters.formatRupiah(e.value)}',
                                 style: const TextStyle(fontWeight: FontWeight.w500)),
                           ],
                         ),
@@ -301,7 +302,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(e.key),
-                            Text('Rp${NumberFormat().format(e.value)}',
+                            Text('${Formatters.formatRupiah(e.value)}',
                                 style: const TextStyle(fontWeight: FontWeight.w500)),
                           ],
                         ),

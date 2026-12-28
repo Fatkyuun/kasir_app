@@ -35,7 +35,7 @@ void main() {
       5: {'income': 30000, 'expense': 0},
       10: {'income': 0, 'expense': 10000},
     };
-    expect(provider.getMonthlyAvgDailyIncome(), closeTo(16666.67, 1));
+    expect(provider.getMonthlyAvgDailyIncome(), closeTo(25000, 1));
   });
 
   test('top categories return highest amounts', () {

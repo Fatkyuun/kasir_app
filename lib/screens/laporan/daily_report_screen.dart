@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../../core/utils/formatters.dart';
 import '../../providers/report_provider.dart';
 
 class DailyReportScreen extends StatefulWidget {
@@ -17,7 +18,8 @@ class _DailyReportScreenState extends State<DailyReportScreen> {
   void initState() {
     super.initState();
     _provider = context.read<ReportProvider>();
-    _provider.loadDaily();
+    // Data loading triggered when tab is selected, not during build
+    // to avoid setState() during widget build phase
   }
 
   Future<void> _selectDate(BuildContext context) async {
@@ -94,7 +96,7 @@ class _DailyReportScreenState extends State<DailyReportScreen> {
             Expanded(
               child: _summaryCard(
                 'Pemasukan',
-                'Rp${NumberFormat().format(pemasukan)}',
+                '${Formatters.formatRupiah(pemasukan)}',
                 Colors.teal,
                 Icons.arrow_upward,
               ),
@@ -103,7 +105,7 @@ class _DailyReportScreenState extends State<DailyReportScreen> {
             Expanded(
               child: _summaryCard(
                 'Pengeluaran',
-                'Rp${NumberFormat().format(pengeluaran)}',
+                '${Formatters.formatRupiah(pengeluaran)}',
                 Colors.red,
                 Icons.arrow_downward,
               ),
@@ -113,7 +115,7 @@ class _DailyReportScreenState extends State<DailyReportScreen> {
         const SizedBox(height: 12),
         _summaryCard(
           selisih >= 0 ? 'Laba' : 'Rugi',
-          'Rp${NumberFormat().format(selisih.abs())}',
+          '${Formatters.formatRupiah(selisih.abs())}',
           selisih >= 0 ? Colors.green : Colors.orange,
           selisih >= 0 ? Icons.trending_up : Icons.trending_down,
         ),
@@ -210,7 +212,7 @@ class _DailyReportScreenState extends State<DailyReportScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(e.key, style: const TextStyle(fontSize: 13)),
-                            Text('Rp${NumberFormat().format(e.value)}',
+                            Text('${Formatters.formatRupiah(e.value)}',
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w500,
                                   fontSize: 13,
@@ -260,7 +262,7 @@ class _DailyReportScreenState extends State<DailyReportScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(e.key, style: const TextStyle(fontSize: 13)),
-                            Text('Rp${NumberFormat().format(e.value)}',
+                            Text('${Formatters.formatRupiah(e.value)}',
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w500,
                                   fontSize: 13,
