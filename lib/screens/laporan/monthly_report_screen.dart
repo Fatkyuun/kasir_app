@@ -18,7 +18,6 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
   void initState() {
     super.initState();
     _provider = context.read<ReportProvider>();
-    _provider.loadMonthly();
   }
 
   Future<void> _selectMonth(BuildContext context) async {

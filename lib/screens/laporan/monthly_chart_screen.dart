@@ -17,7 +17,22 @@ class _MonthlyChartScreenState extends State<MonthlyChartScreen> {
   bool _showExpense = true;
 
   String _formatAxisAmount(double value) {
-    return Formatters.formatRupiah(value.toInt());
+    final amount = value.abs();
+    if (amount >= 1000000) {
+      final millions = value / 1000000;
+      final formatted = millions == millions.roundToDouble()
+          ? millions.toInt().toString()
+          : millions.toStringAsFixed(1);
+      return '${formatted}jt';
+    }
+    if (amount >= 1000) {
+      final thousands = value / 1000;
+      final formatted = thousands == thousands.roundToDouble()
+          ? thousands.toInt().toString()
+          : thousands.toStringAsFixed(1);
+      return '${formatted}rb';
+    }
+    return value.toInt().toString();
   }
 
   @override
@@ -82,6 +97,28 @@ class _MonthlyChartScreenState extends State<MonthlyChartScreen> {
                         BarChartData(
                           barTouchData: BarTouchData(
                             enabled: true,
+                            touchTooltipData: BarTouchTooltipData(
+                              getTooltipColor: (_) => Colors.black87,
+                              fitInsideHorizontally: true,
+                              fitInsideVertically: true,
+                              maxContentWidth: 200,
+                              getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                                final label = rod.color == Colors.red
+                                    ? 'Pengeluaran'
+                                    : 'Pemasukan';
+                                final amount = Formatters.formatRupiah(
+                                  rod.toY.round(),
+                                );
+                                return BarTooltipItem(
+                                  'Tanggal ${group.x + 1}\n$label: $amount',
+                                  const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                );
+                              },
+                            ),
                           ),
                           titlesData: FlTitlesData(
                             show: true,
@@ -121,7 +158,7 @@ class _MonthlyChartScreenState extends State<MonthlyChartScreen> {
                                     ),
                                   );
                                 },
-                                reservedSize: 58,
+                                reservedSize: 42,
                               ),
                             ),
                             rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),

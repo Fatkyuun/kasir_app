@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../providers/report_provider.dart';
 import 'backup/backup_screen.dart';
 import 'kasir/kasir_screen.dart';
 import 'laporan/report_screen.dart';
@@ -25,6 +27,21 @@ class _HomeScreenState extends State<HomeScreen> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _loadReports();
+    });
+  }
+
+  void _loadReports() {
+    final reportProvider = context.read<ReportProvider>();
+    reportProvider.loadDaily();
+    reportProvider.loadMonthly();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: IndexedStack(
@@ -37,6 +54,9 @@ class _HomeScreenState extends State<HomeScreen> {
           setState(() {
             _currentIndex = index;
           });
+          if (index == 2) {
+            _loadReports();
+          }
         },
         destinations: const [
           NavigationDestination(

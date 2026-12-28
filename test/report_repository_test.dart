@@ -2,10 +2,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kasir_app/core/constants/db_constants.dart';
 import 'package:kasir_app/data/db/database_helper.dart';
 import 'package:kasir_app/data/repositories/report_repository.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
   late ReportRepository repo;
   late DatabaseHelper dbHelper;
+
+  setUpAll(() {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+  });
 
   setUp(() async {
     dbHelper = DatabaseHelper.instance;
