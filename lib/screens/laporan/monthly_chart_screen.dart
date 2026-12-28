@@ -195,8 +195,7 @@ class _MonthlyChartScreenState extends State<MonthlyChartScreen> {
 
       groups.add(BarChartGroupData(
         x: day - 1,
-        groupVertically: true,
-        barsSpace: 4,
+        barsSpace: 8,
         barRods: [
           if (_showIncome)
             BarChartRodData(
