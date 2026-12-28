@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'backup/backup_screen.dart';
 import 'kasir/kasir_screen.dart';
-import 'placeholder/coming_soon_screen.dart';
+import 'laporan/report_screen.dart';
 import 'produk/product_list_screen.dart';
 import 'transaksi/transaction_list_screen.dart';
 
@@ -19,10 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<Widget> _pages = const [
     KasirScreen(),
     TransactionListScreen(),
-    ComingSoonScreen(
-      title: 'Laporan',
-      icon: Icons.bar_chart_outlined,
-    ),
+    ReportScreen(),
     ProductListScreen(),
     BackupScreen(),
   ];

@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 
-import 'providers/cart_provider.dart';
-import 'providers/product_provider.dart';
-import 'providers/transaction_provider.dart';
+import '../providers/cart_provider.dart';
+import '../providers/product_provider.dart';
+import '../providers/report_provider.dart';
+import '../providers/transaction_provider.dart';
 import 'screens/home_screen.dart';
 
 Future<void> main() async {
@@ -28,6 +29,9 @@ class KasirApp extends StatelessWidget {
         ),
         ChangeNotifierProvider(
           create: (_) => TransactionProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ReportProvider(),
         ),
       ],
       child: MaterialApp(
