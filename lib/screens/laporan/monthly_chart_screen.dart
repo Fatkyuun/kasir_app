@@ -195,19 +195,19 @@ class _MonthlyChartScreenState extends State<MonthlyChartScreen> {
 
       groups.add(BarChartGroupData(
         x: day - 1,
-        barsSpace: 8,
+        barsSpace: 1,
         barRods: [
           if (_showIncome)
             BarChartRodData(
               toY: income.toDouble(),
-              width: 8,
+              width: 3,
               color: Colors.teal,
               borderRadius: BorderRadius.zero,
             ),
           if (_showExpense)
             BarChartRodData(
               toY: expense.toDouble(),
-              width: 8,
+              width: 3,
               color: Colors.red,
               borderRadius: BorderRadius.zero,
             ),
