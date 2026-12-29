@@ -2,12 +2,15 @@
 
 Aplikasi kasir dan pembukuan offline untuk UMKM, dibangun dengan Flutter dan SQLite. App ini memungkinkan pencatatan transaksi penjualan (kasir), pemasukan/pengeluaran manual, manajemen produk, dan backup/restore data — semua berjalan offline tanpa koneksi internet.
 
+## 📥 Unduh
+- **Unduh APK Rilis Terbaru:** [GitHub Releases](https://github.com/Fatkyuun/kasir_app/releases/latest)
+
 ## ✨ Fitur
 
 ### ✅ Sudah Diimplementasi
 - **Kasir (Point of Sale)**
   - Pilih produk dengan cepat
-  - Diskon per item (persen atau nominal)
+  - Diskon berlaku untuk total keranjang (persen atau nominal)
   - Checkout dengan perhitungan otomatis
   - Riwayat transaksi kasir
 
@@ -49,7 +52,7 @@ Aplikasi kasir dan pembukuan offline untuk UMKM, dibangun dengan Flutter dan SQL
 ### Prerequisites
 - Flutter SDK ≥3.5.0
 - Android Studio / VS Code
-- Android device/emulator (API 21+)
+- Android device/emulator (Android 7.0 / API 24+)
 
 ### Setup Project
 ```bash
@@ -73,15 +76,19 @@ flutter analyze
 ### Database Schema
 App menggunakan 4 tabel utama:
 - **categories**: Kategori transaksi (income/expense)
-- **products**: Data produk (nama, harga, stok)
-- **transactions**: Header transaksi (kasir/manual, tanggal, total, tipe)
-- **transaction_items**: Detail item transaksi (produk, qty, diskon)
+- **products**: Data produk (nama, harga)
+- **transactions**: Header transaksi (kasir/manual, tanggal, total, tipe, subtotal, diskon)
+- **transaction_items**: Detail item transaksi (produk, qty, harga satuan, subtotal)
 
 Detail lengkap: [PRD_Kasir_Pemasukan_Pengeluaran.md](PRD_Kasir_Pemasukan_Pengeluaran.md)
 
+## 💾 Backup & Restore untuk Pengguna
+- **Backup:** Buka menu **Backup**, lalu pilih **Backup Database (JSON)** untuk menyimpan salinan lengkap seluruh data transaksi, produk, dan kategori ke perangkat Anda.
+- **Restore:** Pilih menu **Restore (JSON)** pada halaman Backup, lalu pilih file cadangan `.json` sebelumnya untuk memulihkan data. Sistem akan memvalidasi struktur tabel otomatis sebelum data dipulihkan.
+
 ## 📱 Platform Support
 
-- ✅ Android (tested on RMX2193)
+- ✅ Android (Android 7.0+ / API 24+)
 - ⏳ iOS (not tested)
 - ❌ Web/Desktop (not supported yet)
 
@@ -95,4 +102,4 @@ Fatkyuun ([@Fatkyuun](https://github.com/Fatkyuun))
 
 ---
 
-**Status:** ✅ MVP Phase 1 & 2 Complete | 🚧 Active Development
+**Status:** ✅ MVP v1.0.0 Selesai
