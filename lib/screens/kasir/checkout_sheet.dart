@@ -3,7 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/utils/formatters.dart';
+import '../../data/models/product_model.dart';
+import '../../data/models/cart_item_model.dart';
 import '../../providers/cart_provider.dart';
+import 'kasir_screen.dart' show LiterInputDialog;
 
 class CheckoutSheet extends StatefulWidget {
   const CheckoutSheet({super.key});
@@ -16,28 +19,10 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
   final TextEditingController _discountController = TextEditingController();
   final TextEditingController _paidController = TextEditingController();
   final TextEditingController _notesController = TextEditingController();
-
   DateTime _selectedDate = DateTime.now();
   String? _discountError;
   String? _paidError;
   bool _isExactPayment = false;
-
-  @override
-  void initState() {
-    super.initState();
-    final cart = context.read<CartProvider>();
-    if (cart.discountValue > 0) {
-      _discountController.text = '${cart.discountValue}';
-    }
-  }
-
-  @override
-  void dispose() {
-    _discountController.dispose();
-    _paidController.dispose();
-    _notesController.dispose();
-    super.dispose();
-  }
 
   int _parseInt(String text) {
     final digits = text.replaceAll(RegExp(r'[^0-9]'), '');
@@ -157,64 +142,88 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
                         padding: const EdgeInsets.all(16),
                         children: [
                           ...cart.items.map(
-                            (item) => Card(
-                              margin: const EdgeInsets.only(bottom: 8),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 8,
-                                ),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            item.productName,
-                                            style: const TextStyle(
-                                              fontWeight: FontWeight.w600,
+                            (item) => InkWell(
+                              borderRadius: BorderRadius.circular(12),
+                              onTap: item.isLiter
+                                  ? () {
+                                      showDialog<void>(
+                                        context: context,
+                                        builder: (_) => LiterInputDialog(
+                                          product: ProductModel(
+                                            id: item.productId,
+                                            name: item.productName,
+                                            categoryId: 0,
+                                            price: item.unitPrice,
+                                            unit: 'liter',
+                                          ),
+                                          initialQuantityMl: item.quantityMl,
+                                          initialSubtotal: item.subtotal,
+                                          isEdit: true,
+                                        ),
+                                      );
+                                    }
+                                  : null,
+                              child: Card(
+                                margin: const EdgeInsets.only(bottom: 8),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 8,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              item.productName,
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.w600,
+                                              ),
                                             ),
-                                          ),
-                                          Text(
-                                            '${Formatters.formatRupiah(item.unitPrice)} x ${item.quantity} = ${Formatters.formatRupiah(item.subtotal)}',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    IconButton(
-                                      icon: const Icon(
-                                        Icons.remove_circle_outline,
-                                      ),
-                                      onPressed: () => cart.updateQuantity(
-                                        item.productId,
-                                        item.quantity - 1,
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      width: 24,
-                                      child: Text(
-                                        '${item.quantity}',
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.bold,
+                                            Text(
+                                              _itemSummaryLine(item),
+                                              style: Theme.of(context)
+                                                  .textTheme
+                                                  .bodySmall,
+                                            ),
+                                          ],
                                         ),
                                       ),
-                                    ),
-                                    IconButton(
-                                      icon: const Icon(
-                                        Icons.add_circle_outline,
-                                      ),
-                                      onPressed: () => cart.updateQuantity(
-                                        item.productId,
-                                        item.quantity + 1,
-                                      ),
-                                    ),
-                                  ],
+                                      if (!item.isLiter) ...[
+                                        IconButton(
+                                          icon: const Icon(
+                                            Icons.remove_circle_outline,
+                                          ),
+                                          onPressed: () => cart.updateQuantity(
+                                            item.productId,
+                                            item.quantity - 1,
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          width: 24,
+                                          child: Text(
+                                            '${item.quantity}',
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                        IconButton(
+                                          icon: const Icon(
+                                            Icons.add_circle_outline,
+                                          ),
+                                          onPressed: () => cart.updateQuantity(
+                                            item.productId,
+                                            item.quantity + 1,
+                                          ),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -367,7 +376,7 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
                           TextField(
                             controller: _notesController,
                             maxLines: 2,
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               labelText: 'Catatan (opsional)',
                               border: OutlineInputBorder(),
                               isDense: true,
@@ -404,6 +413,13 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
         },
       ),
     );
+  }
+
+  String _itemSummaryLine(CartItemModel item) {
+    if (item.isLiter) {
+      return '${Formatters.formatRupiah(item.unitPrice)} / L x ${Formatters.formatLiter(item.quantityMl!)} = ${Formatters.formatRupiah(item.subtotal)}';
+    }
+    return '${Formatters.formatRupiah(item.unitPrice)} x ${item.quantity} = ${Formatters.formatRupiah(item.subtotal)}';
   }
 }
 

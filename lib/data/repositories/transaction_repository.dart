@@ -40,6 +40,17 @@ class TransactionRepository {
 
 
 
+  Future<List<TransactionItemModel>> getTransactionItems(int transactionId) async {
+    final db = await _dbHelper.database;
+    final maps = await db.query(
+      DbConstants.tableTransactionItems,
+      where: '${DbConstants.colTransactionId} = ?',
+      whereArgs: [transactionId],
+      orderBy: '${DbConstants.colId} ASC',
+    );
+    return maps.map(TransactionItemModel.fromMap).toList(growable: false);
+  }
+
   Future<List<TransactionModel>> getTransactions({
     DateTime? month,
     String? type,

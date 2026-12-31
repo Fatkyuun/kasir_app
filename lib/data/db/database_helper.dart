@@ -27,7 +27,22 @@ class DatabaseHelper {
         await db.execute('PRAGMA foreign_keys = ON');
       },
       onCreate: _onCreate,
+      onUpgrade: _onUpgrade,
     );
+  }
+
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await db.execute(
+        "ALTER TABLE ${DbConstants.tableProducts} ADD COLUMN ${DbConstants.colUnit} TEXT NOT NULL DEFAULT 'pcs'",
+      );
+      await db.execute(
+        "ALTER TABLE ${DbConstants.tableTransactionItems} ADD COLUMN ${DbConstants.colQuantityMl} INTEGER",
+      );
+      await db.execute(
+        "ALTER TABLE ${DbConstants.tableTransactionItems} ADD COLUMN ${DbConstants.colUnit} TEXT NOT NULL DEFAULT 'pcs'",
+      );
+    }
   }
 
   Future<void> _onCreate(Database db, int version) async {
@@ -48,6 +63,7 @@ class DatabaseHelper {
         ${DbConstants.colName} TEXT NOT NULL UNIQUE COLLATE NOCASE,
         ${DbConstants.colCategoryId} INTEGER NOT NULL,
         ${DbConstants.colPrice} INTEGER NOT NULL,
+        ${DbConstants.colUnit} TEXT NOT NULL DEFAULT 'pcs',
         ${DbConstants.colCreatedAt} TEXT,
         ${DbConstants.colUpdatedAt} TEXT,
         FOREIGN KEY (${DbConstants.colCategoryId})
@@ -81,6 +97,8 @@ class DatabaseHelper {
         ${DbConstants.colProductId} INTEGER,
         ${DbConstants.colProductName} TEXT NOT NULL,
         ${DbConstants.colQuantity} INTEGER NOT NULL,
+        ${DbConstants.colQuantityMl} INTEGER,
+        ${DbConstants.colUnit} TEXT NOT NULL DEFAULT 'pcs',
         ${DbConstants.colUnitPrice} INTEGER NOT NULL,
         ${DbConstants.colSubtotal} INTEGER NOT NULL,
         FOREIGN KEY (${DbConstants.colTransactionId})

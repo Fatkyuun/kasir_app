@@ -2,7 +2,7 @@ class DbConstants {
   DbConstants._();
 
   static const String databaseName = 'kasir_app.db';
-  static const int databaseVersion = 1;
+  static const int databaseVersion = 2;
 
   // Table names
   static const String tableCategories = 'categories';
@@ -23,6 +23,7 @@ class DbConstants {
   // Products columns
   static const String colCategoryId = 'category_id';
   static const String colPrice = 'price';
+  static const String colUnit = 'unit';
 
   // Transactions columns
   static const String colAmount = 'amount';
@@ -39,6 +40,7 @@ class DbConstants {
   static const String colProductName = 'product_name';
   static const String colQuantity = 'quantity';
   static const String colUnitPrice = 'unit_price';
+  static const String colQuantityMl = 'quantity_ml';
 
   // Category types
   static const String categoryTypeProduct = 'product';

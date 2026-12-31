@@ -22,6 +22,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
   late final TextEditingController _nameController;
   late final TextEditingController _priceController;
   int? _selectedCategoryId;
+  late String _unit;
   bool _isSaving = false;
 
   @override
@@ -32,6 +33,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
       text: widget.product != null ? widget.product!.price.toString() : '',
     );
     _selectedCategoryId = widget.product?.categoryId;
+    _unit = widget.product?.unit ?? 'pcs';
   }
 
   @override
@@ -124,6 +126,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
       name: _nameController.text.trim(),
       categoryId: _selectedCategoryId!,
       price: price,
+      unit: _unit,
     );
 
     if (!mounted) return;
@@ -221,14 +224,33 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
               ],
             ),
             const SizedBox(height: 16),
+            DropdownButtonFormField<String>(
+              value: _unit,
+              decoration: const InputDecoration(
+                labelText: 'Satuan',
+                border: OutlineInputBorder(),
+              ),
+              items: const [
+                DropdownMenuItem(value: 'pcs', child: Text('pcs (per item)')),
+                DropdownMenuItem(
+                    value: 'liter', child: Text('liter (per liter)')),
+              ],
+              onChanged: _isSaving
+                  ? null
+                  : (value) => setState(() => _unit = value ?? 'pcs'),
+            ),
+            const SizedBox(height: 16),
             TextFormField(
               controller: _priceController,
               keyboardType: TextInputType.number,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               decoration: InputDecoration(
-                labelText: 'Harga (Rp)',
+                labelText:
+                    _unit == 'liter' ? 'Harga per Liter (Rp)' : 'Harga (Rp)',
                 prefixText: 'Rp ',
-                helperText: 'Contoh: ${Formatters.formatRupiah(15000)}',
+                helperText: _unit == 'liter'
+                    ? 'Contoh: ${Formatters.formatRupiah(13000)} / liter'
+                    : 'Contoh: ${Formatters.formatRupiah(15000)}',
                 border: const OutlineInputBorder(),
               ),
               validator: (value) {

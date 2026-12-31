@@ -147,7 +147,9 @@ class BackupRepository {
 
         // Insert products
         for (final row in (tables[DbConstants.tableProducts] as List)) {
-          await txn.insert(DbConstants.tableProducts, Map<String, dynamic>.from(row));
+          final product = Map<String, dynamic>.from(row);
+          product.putIfAbsent(DbConstants.colUnit, () => 'pcs');
+          await txn.insert(DbConstants.tableProducts, product);
         }
 
         // Insert transactions
@@ -157,7 +159,10 @@ class BackupRepository {
 
         // Insert transaction items
         for (final row in (tables[DbConstants.tableTransactionItems] as List)) {
-          await txn.insert(DbConstants.tableTransactionItems, Map<String, dynamic>.from(row));
+          final item = Map<String, dynamic>.from(row);
+          item.putIfAbsent(DbConstants.colUnit, () => 'pcs');
+          item.putIfAbsent(DbConstants.colQuantityMl, () => null);
+          await txn.insert(DbConstants.tableTransactionItems, item);
         }
       });
 

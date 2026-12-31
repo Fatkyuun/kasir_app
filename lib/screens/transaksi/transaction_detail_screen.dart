@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import '../../core/constants/db_constants.dart';
 import '../../core/utils/formatters.dart';
 import '../../data/models/transaction_model.dart';
+import '../../data/models/transaction_item_model.dart';
+import '../../data/repositories/transaction_repository.dart';
 import '../../providers/transaction_provider.dart';
 
 class TransactionDetailScreen extends StatefulWidget {
@@ -21,12 +23,16 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
   late DateTime _selectedDate;
   bool _isEditing = false;
   bool _isSaving = false;
+  late final Future<List<TransactionItemModel>> _transactionItems;
 
   @override
   void initState() {
     super.initState();
     _notesController = TextEditingController(text: widget.transaction.notes);
     _selectedDate = DateTime.parse(widget.transaction.date);
+    _transactionItems = widget.transaction.id == null
+        ? Future.value(const <TransactionItemModel>[])
+        : TransactionRepository().getTransactionItems(widget.transaction.id!);
   }
 
   @override
@@ -275,6 +281,33 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                 ),
               ),
             ),
+            if (isKasir)
+              FutureBuilder<List<TransactionItemModel>>(
+                future: _transactionItems,
+                builder: (context, snapshot) {
+                  final items = snapshot.data ?? const <TransactionItemModel>[];
+                  if (items.isEmpty) return const SizedBox.shrink();
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Detail Item', style: Theme.of(context).textTheme.titleMedium),
+                      const SizedBox(height: 8),
+                      ...items.map(
+                        (item) => ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(item.productName),
+                          subtitle: Text(
+                            item.unit == 'liter' && item.quantityMl != null
+                                ? '${Formatters.formatLiter(item.quantityMl!)} • ${Formatters.formatRupiah(item.subtotal)}'
+                                : '${item.quantity} pcs • ${Formatters.formatRupiah(item.subtotal)}',
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                  );
+                },
+              ),
             const SizedBox(height: 16),
             Text(
               'Tanggal',

@@ -424,6 +424,20 @@ Laporan
 
 ---
 
-**Status:** Ready untuk development  
-**Last Updated:** 28 Dec 2026  
+### 3.6 Penjualan Produk Berdasarkan Liter
+
+- Produk memiliki satuan `pcs` (default) atau `liter`; harga produk liter adalah harga per liter.
+- Saat kasir memilih produk liter, tampilkan dialog dengan mode input Nominal (Rp) atau Liter. Nilai lainnya ikut dihitung otomatis.
+- Input nominal menyimpan subtotal persis seperti nominal yang dimasukkan. Volume dikonversi ke integer mililiter (`quantity_ml`) dan dibulatkan ke ml terdekat.
+- Input liter menyimpan volume integer mililiter dan subtotal `round(harga_per_liter * quantity_ml / 1000)`.
+- Cart item menyimpan subtotal eksplisit; checkout meneruskan subtotal itu tanpa menghitung ulang dari volume.
+- Item liter menggunakan `quantity = 1`, tanpa kontrol tambah/kurang; ketuk item untuk edit. Produk yang sama digabung dengan menjumlahkan volume dan subtotal.
+- Volume ditampilkan dengan format Indonesia, misalnya `0,5 L`, pada keranjang, checkout, dan detail transaksi.
+- Database v2 menambahkan `products.unit`, `transaction_items.unit`, serta `transaction_items.quantity_ml`; migrasi v1 mempertahankan seluruh record dan memberi unit `pcs` pada data lama.
+- Backup JSON lama tetap bisa diimpor. Field unit yang tidak ada memakai default `pcs`.
+
+**Test minimum penjualan liter:** Rp10.000 pada harga Rp20.000/liter menghasilkan 500 ml; Rp10.000 pada harga Rp13.000/liter tetap bertotal Rp10.000; migrasi database v1 mempertahankan data; produk pcs tetap normal.
+
+**Status:** Ready untuk development
+**Last Updated:** 31 Dec 2026
 **Version:** 1.1 MVP Spec

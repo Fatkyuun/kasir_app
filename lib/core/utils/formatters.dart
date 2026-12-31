@@ -36,4 +36,14 @@ class Formatters {
   static String nowIso() {
     return DateTime.now().toIso8601String();
   }
+
+  static String formatLiter(int ml) {
+    final liters = ml / 1000;
+    final fixed = liters.toStringAsFixed(3);
+    // trim trailing zeros, then trim trailing decimal separator
+    var trimmed = fixed.replaceAll(RegExp(r'0+$'), '');
+    if (trimmed.endsWith('.'))
+      trimmed = trimmed.substring(0, trimmed.length - 1);
+    return '${trimmed.replaceFirst('.', ',')} L';
+  }
 }

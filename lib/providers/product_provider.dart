@@ -94,6 +94,7 @@ class ProductProvider extends ChangeNotifier {
     required String name,
     required int categoryId,
     required int price,
+    String unit = 'pcs',
   }) async {
     _errorMessage = null;
     try {
@@ -108,13 +109,14 @@ class ProductProvider extends ChangeNotifier {
         notifyListeners();
         return false;
       }
-
+      final normalizedUnit = unit == 'liter' ? 'liter' : 'pcs';
       if (id == null) {
         await _productRepo.insertProduct(
           ProductModel(
             name: name.trim(),
             categoryId: categoryId,
             price: price,
+            unit: normalizedUnit,
           ),
         );
       } else {
@@ -125,11 +127,11 @@ class ProductProvider extends ChangeNotifier {
             name: name.trim(),
             categoryId: categoryId,
             price: price,
+            unit: normalizedUnit,
             createdAt: existing?.createdAt,
           ),
         );
       }
-
       _products = await _productRepo.getAllProducts();
       notifyListeners();
       return true;

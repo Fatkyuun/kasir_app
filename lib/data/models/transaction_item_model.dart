@@ -6,6 +6,8 @@ class TransactionItemModel {
   final int? productId;
   final String productName;
   final int quantity;
+  final int? quantityMl;
+  final String unit;
   final int unitPrice;
   final int subtotal;
 
@@ -15,6 +17,8 @@ class TransactionItemModel {
     this.productId,
     required this.productName,
     required this.quantity,
+    this.quantityMl,
+    this.unit = 'pcs',
     required this.unitPrice,
     required this.subtotal,
   });
@@ -26,6 +30,8 @@ class TransactionItemModel {
       productId: map[DbConstants.colProductId] as int?,
       productName: map[DbConstants.colProductName] as String,
       quantity: map[DbConstants.colQuantity] as int,
+      quantityMl: map[DbConstants.colQuantityMl] as int?,
+      unit: (map[DbConstants.colUnit] as String?) ?? 'pcs',
       unitPrice: map[DbConstants.colUnitPrice] as int,
       subtotal: map[DbConstants.colSubtotal] as int,
     );
@@ -38,6 +44,8 @@ class TransactionItemModel {
       DbConstants.colProductId: productId,
       DbConstants.colProductName: productName,
       DbConstants.colQuantity: quantity,
+      DbConstants.colQuantityMl: quantityMl,
+      DbConstants.colUnit: unit,
       DbConstants.colUnitPrice: unitPrice,
       DbConstants.colSubtotal: subtotal,
     };
@@ -49,6 +57,8 @@ class TransactionItemModel {
     int? productId,
     String? productName,
     int? quantity,
+    int? quantityMl,
+    String? unit,
     int? unitPrice,
     int? subtotal,
   }) {
@@ -58,6 +68,8 @@ class TransactionItemModel {
       productId: productId ?? this.productId,
       productName: productName ?? this.productName,
       quantity: quantity ?? this.quantity,
+      quantityMl: quantityMl ?? this.quantityMl,
+      unit: unit ?? this.unit,
       unitPrice: unitPrice ?? this.unitPrice,
       subtotal: subtotal ?? this.subtotal,
     );
