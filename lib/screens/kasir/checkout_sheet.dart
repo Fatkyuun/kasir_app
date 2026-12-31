@@ -24,6 +24,23 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
   String? _paidError;
   bool _isExactPayment = false;
 
+  @override
+  void initState() {
+    super.initState();
+    final cart = context.read<CartProvider>();
+    if (cart.discountValue > 0) {
+      _discountController.text = '${cart.discountValue}';
+    }
+  }
+
+  @override
+  void dispose() {
+    _discountController.dispose();
+    _paidController.dispose();
+    _notesController.dispose();
+    super.dispose();
+  }
+
   int _parseInt(String text) {
     final digits = text.replaceAll(RegExp(r'[^0-9]'), '');
     if (digits.isEmpty) return 0;

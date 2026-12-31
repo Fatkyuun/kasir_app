@@ -73,8 +73,14 @@ void main() {
   });
 
   group('Produk liter', () {
+    test('quantityMlForAmount membulatkan ml dari nominal', () {
+      expect(CartProvider.quantityMlForAmount(10000, 20000), 500);
+      expect(CartProvider.quantityMlForAmount(10000, 13000), 769);
+    });
+
     test('Rp10.000 pada harga Rp20.000/liter menghasilkan 500 ml', () {
-      cart.addLiterProduct(bensin20k, quantityMl: 500, subtotal: 10000);
+      final ml = CartProvider.quantityMlForAmount(10000, bensin20k.price);
+      cart.addLiterProduct(bensin20k, quantityMl: ml, subtotal: 10000);
 
       expect(cart.items.single.unit, 'liter');
       expect(cart.items.single.quantity, 1);
@@ -91,8 +97,10 @@ void main() {
     });
 
     test('Rp10.000 pada harga Rp13.000/liter tetap bertotal Rp10.000', () {
-      cart.addLiterProduct(bensin13k, quantityMl: 770, subtotal: 10000);
+      final ml = CartProvider.quantityMlForAmount(10000, bensin13k.price);
+      cart.addLiterProduct(bensin13k, quantityMl: ml, subtotal: 10000);
 
+      expect(cart.items.single.quantityMl, 769);
       expect(cart.items.single.subtotal, 10000);
       expect(cart.subtotal, 10000);
       expect(cart.total, 10000);
