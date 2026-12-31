@@ -80,7 +80,7 @@ App menggunakan 4 tabel utama:
 - **transactions**: Header transaksi (kasir/manual, tanggal, total, tipe, subtotal, diskon)
 - **transaction_items**: Detail item transaksi (produk, qty, harga satuan, subtotal)
 
-Detail lengkap: [PRD_Kasir_Pemasukan_Pengeluaran.md](PRD_Kasir_Pemasukan_Pengeluaran.md)
+Detail lengkap: (internal documentation)
 
 ## 💾 Backup & Restore untuk Pengguna
 - **Backup:** Buka menu **Backup**, lalu pilih **Backup Database (JSON)** untuk menyimpan salinan lengkap seluruh data transaksi, produk, dan kategori ke perangkat Anda.

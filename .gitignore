@@ -10,6 +10,11 @@
 .svn/
 migrate_working_dir/
 
+# PRD and internal docs
+PRD_*.md
+*.prd.md
+
+
 # IntelliJ related
 *.iml
 *.ipr
